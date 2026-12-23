@@ -54,6 +54,115 @@
             display: none;
         }
 
+        /* تنسيق ورقة الطباعة / PDF الأفقية (A4 واحدة) */
+        .sheet-frame {
+            width: 287mm;
+            background: #ffffff;
+            color: #0f172a;
+            padding: 3mm;
+            direction: rtl;
+            font-family: 'IBM Plex Sans Arabic', 'Readex Pro', sans-serif;
+        }
+
+        .print-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1.5px solid #1e3a8a;
+            padding-bottom: 3px;
+            margin-bottom: 4px;
+        }
+
+        .print-title {
+            font-size: 10.5pt;
+            font-weight: 800;
+            color: #1e3a8a;
+        }
+
+        .print-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 8pt;
+            margin-top: 1px;
+        }
+
+        .print-score-stamp {
+            border: 2px solid #dc2626;
+            color: #dc2626;
+            border-radius: 7px;
+            padding: 2px 9px;
+            text-align: center;
+            font-weight: 800;
+            line-height: 1.15;
+        }
+
+        .print-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 3.5px;
+        }
+
+        .print-q-card {
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            padding: 3px 5px;
+            background: #ffffff;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .print-q-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 3px;
+            font-size: 6.9pt;
+            font-weight: 700;
+            line-height: 1.22;
+        }
+
+        .print-red-mark {
+            color: #dc2626 !important;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .print-svg-box {
+            max-height: 36px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            margin: 1.5px 0;
+        }
+
+        .print-svg-box svg {
+            max-height: 36px !important;
+            width: auto !important;
+        }
+
+        .print-q-ans {
+            display: flex;
+            justify-content: space-between;
+            gap: 3px;
+            font-size: 6.6pt;
+            line-height: 1.2;
+            border-top: 1px dashed #e2e8f0;
+            margin-top: 1.5px;
+            padding-top: 1.5px;
+        }
+
+        .print-footer-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1.5px solid #1e3a8a;
+            margin-top: 4px;
+            padding-top: 3px;
+            font-size: 8pt;
+            font-weight: 700;
+        }
+
         @media print {
             @page {
                 size: A4 landscape;
@@ -66,11 +175,8 @@
 
             html, body {
                 width: 100% !important;
-                max-width: 100% !important;
                 height: auto !important;
-                min-height: 0 !important;
                 overflow: visible !important;
-                position: static !important;
                 margin: 0 !important;
                 padding: 0 !important;
                 background: #ffffff !important;
@@ -84,113 +190,7 @@
 
             #print-sheet {
                 display: block !important;
-                position: static !important;
-                visibility: visible !important;
                 width: 100% !important;
-                max-width: 100% !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                background: #ffffff !important;
-                color: #0f172a !important;
-            }
-
-            .print-header-bar {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                border-bottom: 1.5px solid #1e3a8a;
-                padding-bottom: 3px;
-                margin-bottom: 4px;
-            }
-
-            .print-title {
-                font-size: 10pt;
-                font-weight: 800;
-                color: #1e3a8a;
-            }
-
-            .print-meta-row {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                font-size: 8pt;
-                margin-top: 1px;
-            }
-
-            .print-score-stamp {
-                border: 2px solid #dc2626;
-                color: #dc2626;
-                border-radius: 7px;
-                padding: 2px 9px;
-                text-align: center;
-                font-weight: 800;
-                line-height: 1.15;
-            }
-
-            .print-grid {
-                display: grid;
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 3.5px;
-            }
-
-            .print-q-card {
-                border: 1px solid #cbd5e1;
-                border-radius: 5px;
-                padding: 3px 5px;
-                background: #ffffff;
-                break-inside: avoid;
-                page-break-inside: avoid;
-            }
-
-            .print-q-header {
-                display: flex;
-                align-items: flex-start;
-                justify-content: space-between;
-                gap: 3px;
-                font-size: 6.9pt;
-                font-weight: 700;
-                line-height: 1.22;
-            }
-
-            .print-red-mark {
-                color: #dc2626 !important;
-                font-weight: 800;
-                white-space: nowrap;
-            }
-
-            .print-svg-box {
-                max-height: 36px;
-                overflow: hidden;
-                display: flex;
-                justify-content: center;
-                margin: 1.5px 0;
-            }
-
-            .print-svg-box svg {
-                max-height: 36px !important;
-                width: auto !important;
-            }
-
-            .print-q-ans {
-                display: flex;
-                justify-content: space-between;
-                gap: 3px;
-                font-size: 6.6pt;
-                line-height: 1.2;
-                border-top: 1px dashed #e2e8f0;
-                margin-top: 1.5px;
-                padding-top: 1.5px;
-            }
-
-            .print-footer-bar {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                border-top: 1.5px solid #1e3a8a;
-                margin-top: 4px;
-                padding-top: 3px;
-                font-size: 8pt;
-                font-weight: 700;
             }
         }
     </style>
@@ -260,7 +260,6 @@
                 </ul>
             </div>
 
-            <!-- بطاقة بيانات الطالب وزر البدء -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
                 <h3 class="display-font text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
                     <span class="w-2.5 h-6 rounded-full bg-[#0284c7] inline-block"></span>
@@ -474,7 +473,6 @@
                 </div>
             </div>
 
-            <!-- تفاصيل تصحيح الأسئلة بالقلم الأحمر -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-4">
                 <h3 class="display-font text-lg font-bold text-[#1e3a8a]">
                     تفاصيل تصحيح الأسئلة (القلم الأحمر)
@@ -482,7 +480,6 @@
                 <div id="graded-review-list" class="space-y-3.5"></div>
             </div>
 
-            <!-- صندوق إرسال النتيجة كملف PDF إلى البريد الإلكتروني في آخر الصفحة -->
             <div class="bg-gradient-to-l from-emerald-50 to-blue-50 rounded-2xl shadow-sm border border-emerald-200 p-6 sm:p-8">
                 <div class="flex flex-wrap items-center justify-between gap-4">
                     <div class="space-y-1">
@@ -496,6 +493,7 @@
                     <div class="flex flex-wrap items-center gap-2.5">
                         <button
                             type="button"
+                            id="download-pdf-btn"
                             onclick="downloadResultPdfOnly()"
                             class="px-4 py-3 rounded-xl border border-[#1e3a8a] bg-white hover:bg-blue-50 text-[#1e3a8a] font-bold text-xs sm:text-sm transition cursor-pointer"
                         >
@@ -515,7 +513,7 @@
             </div>
         </section>
 
-        <!-- ٥. لوحة المعلم: تجميع ومشاهدة أوراق الطلاب حسب الفصول -->
+        <!-- ٥. لوحة المعلم -->
         <section id="teacher-view" class="hidden space-y-6">
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200">
@@ -528,24 +526,11 @@
                         </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <button
-                            type="button"
-                            onclick="exportClassCsv()"
-                            class="display-font bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer"
-                        >
-                            تصدير Excel (CSV)
-                        </button>
-                        <button
-                            type="button"
-                            onclick="showView('instructions-view')"
-                            class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer"
-                        >
-                            العودة للاختبار
-                        </button>
+                        <button type="button" onclick="exportClassCsv()" class="display-font bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer">تصدير Excel (CSV)</button>
+                        <button type="button" onclick="showView('instructions-view')" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer">العودة للاختبار</button>
                     </div>
                 </div>
 
-                <!-- تبويبات الفصول -->
                 <div id="class-filter-tabs" class="flex flex-wrap items-center gap-2">
                     <button type="button" onclick="selectTeacherClassTab('ALL')" data-tab="ALL" class="class-tab px-4 py-2 rounded-xl font-bold text-xs sm:text-sm border transition cursor-pointer"></button>
                     <button type="button" onclick="selectTeacherClassTab('ثانية ثالث')" data-tab="ثانية ثالث" class="class-tab px-4 py-2 rounded-xl font-bold text-xs sm:text-sm border transition cursor-pointer"></button>
@@ -553,7 +538,6 @@
                     <button type="button" onclick="selectTeacherClassTab('ثانية خامس')" data-tab="ثانية خامس" class="class-tab px-4 py-2 rounded-xl font-bold text-xs sm:text-sm border transition cursor-pointer"></button>
                 </div>
 
-                <!-- جدول الطلاب -->
                 <div class="overflow-x-auto border border-slate-200 rounded-xl">
                     <table class="w-full text-right text-xs sm:text-sm">
                         <thead class="bg-slate-100 text-[#1e3a8a] font-extrabold border-b border-slate-200">
@@ -576,7 +560,6 @@
 
     </main>
 
-    <!-- تذييل الصفحة -->
     <footer class="bg-white border-t border-slate-200 py-4 px-4 mt-8 no-print">
         <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-slate-600 font-semibold">
             <span>الرجاء تحميل الورقة كملف PDF وإرسالها لبريد المعلم أو طباعتها وتسليمها في الفصل.</span>
@@ -595,20 +578,8 @@
             <h3 class="display-font text-lg font-bold text-[#1e3a8a]">تأكيد إنهاء الاختبار</h3>
             <p id="finish-modal-msg" class="text-sm text-slate-700 font-semibold leading-relaxed"></p>
             <div class="flex items-center justify-end gap-3 pt-2">
-                <button
-                    type="button"
-                    onclick="closeFinishModal()"
-                    class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-sm transition cursor-pointer"
-                >
-                    متابعة الحل
-                </button>
-                <button
-                    type="button"
-                    onclick="gradeQuiz(false)"
-                    class="display-font px-5 py-2.5 rounded-xl bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-sm transition cursor-pointer"
-                >
-                    تأكيد وإنهاء الاختبار
-                </button>
+                <button type="button" onclick="closeFinishModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-sm transition cursor-pointer">متابعة الحل</button>
+                <button type="button" onclick="gradeQuiz(false)" class="display-font px-5 py-2.5 rounded-xl bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-sm transition cursor-pointer">تأكيد وإنهاء الاختبار</button>
             </div>
         </div>
     </div>
@@ -618,16 +589,26 @@
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 space-y-4">
             <h3 class="display-font text-base font-bold text-[#1e3a8a]">دخول لوحة المعلم</h3>
             <p class="text-xs text-slate-600 font-semibold">أدخل رمز المرور لعرض أوراق الطلاب حسب الفصول (الرمز الافتراضي: 1234).</p>
-            <input
-                type="password"
-                id="teacher-pass-input"
-                placeholder="رمز المرور"
-                class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#1e3a8a] focus:outline-none font-bold text-center"
-            >
+            <input type="password" id="teacher-pass-input" placeholder="رمز المرور" class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#1e3a8a] focus:outline-none font-bold text-center">
             <p id="teacher-auth-error" class="hidden text-xs font-bold text-red-600">رمز المرور غير صحيح.</p>
             <div class="flex justify-end gap-2">
                 <button type="button" onclick="closeTeacherModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs cursor-pointer">إلغاء</button>
                 <button type="button" onclick="verifyTeacherPass()" class="display-font px-5 py-2 rounded-xl bg-[#1e3a8a] text-white font-bold text-xs cursor-pointer">دخول</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة حالة PDF وإرسال البريد -->
+    <div id="email-ready-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-emerald-200 space-y-4">
+            <h3 class="display-font text-lg font-bold text-emerald-900">تم تجهيز ملف PDF</h3>
+            <p id="email-ready-msg" class="text-sm text-slate-700 font-semibold leading-relaxed whitespace-pre-line"></p>
+            <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
+                <button type="button" onclick="closeEmailReadyModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs cursor-pointer">إغلاق</button>
+                <a id="mailto-direct-link" href="#" class="display-font px-5 py-2.5 rounded-xl bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-xs transition inline-flex items-center gap-1.5">
+                    <span>فتح البريد الإلكتروني الآن</span>
+                    <span>✉</span>
+                </a>
             </div>
         </div>
     </div>
@@ -638,13 +619,7 @@
             <h3 class="display-font text-base font-bold text-[#dc2626]">تنبيه</h3>
             <p id="alert-modal-msg" class="text-sm text-slate-700 font-semibold leading-relaxed whitespace-pre-line"></p>
             <div class="flex justify-end">
-                <button
-                    type="button"
-                    onclick="closeAlertModal()"
-                    class="display-font px-5 py-2 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white font-bold text-sm transition cursor-pointer"
-                >
-                    حسناً
-                </button>
+                <button type="button" onclick="closeAlertModal()" class="display-font px-5 py-2 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white font-bold text-sm transition cursor-pointer">حسناً</button>
             </div>
         </div>
     </div>
@@ -852,9 +827,7 @@
             return (name || '').trim().replace(/\s+/g, ' ').replace(/[إأآا]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[\u064B-\u065F]/g, '').toLowerCase();
         }
 
-        function normalizeAnswerText(txt) {
-            return normalizeName(txt);
-        }
+        function normalizeAnswerText(txt) { return normalizeName(txt); }
 
         function loadRecordsMap() {
             try {
@@ -927,9 +900,8 @@
             document.getElementById('alert-modal').classList.remove('hidden');
         }
 
-        function closeAlertModal() {
-            document.getElementById('alert-modal').classList.add('hidden');
-        }
+        function closeAlertModal() { document.getElementById('alert-modal').classList.add('hidden'); }
+        function closeEmailReadyModal() { document.getElementById('email-ready-modal').classList.add('hidden'); }
 
         function showView(viewId) {
             ['instructions-view', 'quiz-view', 'locked-view', 'result-view', 'teacher-view'].forEach(id => {
@@ -1188,6 +1160,45 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        function buildPrintSheetHtml(record) {
+            return `
+                <div class="sheet-frame">
+                    <div class="print-header-bar">
+                        <div>
+                            <div class="print-title">اختبار الفترة الثانية عن بُعد — مادة الرياضيات (الصف الثاني متوسط)</div>
+                            <div class="print-meta-row">
+                                <span><strong>الطالب:</strong> ${record.studentName}</span>
+                                <span><strong>الفصل:</strong> ${record.classroom}</span>
+                                <span><strong>الزمن:</strong> ${record.timeSpentText}</span>
+                                <span><strong>التاريخ:</strong> ${record.completedAt}</span>
+                            </div>
+                        </div>
+                        <div class="print-score-stamp">
+                            <div style="font-size: 9pt;">الدرجة النهائية</div>
+                            <div style="font-size: 13pt;">${formatScoreDisplay(record.score)} / ٢٠</div>
+                        </div>
+                    </div>
+                    <div class="print-grid">
+                        ${record.items.map(item => `
+                            <div class="print-q-card">
+                                <div class="print-q-header">
+                                    <span>س${toArabicDigits(item.displayIndex)}: ${item.text.replace(/<[^>]*>/g, '')}</span>
+                                    <span class="print-red-mark">${formatScoreDisplay(item.earnedPoints)}/${toArabicDigits(item.points)} ${item.isCorrect ? '✓' : '✗'}</span>
+                                </div>
+                                ${(item.svgKey && svgDiagrams[item.svgKey]) ? `<div class="print-svg-box">${svgDiagrams[item.svgKey]()}</div>` : ''}
+                                <div class="print-q-ans">
+                                    <div><span class="text-slate-600">إجابته:</span> <strong class="print-red-mark">${item.studentAnswerLabel}</strong></div>
+                                    <div><span class="text-slate-600">الصحيحة:</span> <strong class="text-slate-900">${item.correctAnswerLabel}</strong></div>
+                                </div>
+                            </div>`).join('')}
+                    </div>
+                    <div class="print-footer-bar">
+                        <span>الرجاء تحميل الورقة كملف PDF وإرسالها لبريد المعلم أو طباعتها وتسليمها في الفصل.</span>
+                        <span class="inline-flex items-center gap-2"><span>التوقيع:</span><svg viewBox="0 0 110 28" class="w-24 h-6 inline-block"><path d="M 8 20 C 22 6, 34 24, 48 12 C 60 2, 72 22, 86 13 C 94 8, 100 15, 104 12" fill="none" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round"/></svg></span>
+                    </div>
+                </div>`;
+        }
+
         function renderResultAndPrintSheet(record) {
             document.getElementById('res-student-name').textContent = record.studentName;
             document.getElementById('res-student-class').textContent = record.classroom;
@@ -1226,107 +1237,86 @@
                 </div>`;
             }).join('');
 
-            document.getElementById('print-sheet').innerHTML = `
-                <div class="print-header-bar">
-                    <div>
-                        <div class="print-title">اختبار الفترة الثانية عن بُعد — مادة الرياضيات (الصف الثاني متوسط)</div>
-                        <div class="print-meta-row">
-                            <span><strong>الطالب:</strong> ${record.studentName}</span>
-                            <span><strong>الفصل:</strong> ${record.classroom}</span>
-                            <span><strong>الزمن:</strong> ${record.timeSpentText}</span>
-                            <span><strong>التاريخ:</strong> ${record.completedAt}</span>
-                        </div>
-                    </div>
-                    <div class="print-score-stamp">
-                        <div style="font-size: 9pt;">الدرجة النهائية</div>
-                        <div style="font-size: 13pt;">${formatScoreDisplay(record.score)} / ٢٠</div>
-                    </div>
-                </div>
-                <div class="print-grid">
-                    ${record.items.map(item => `
-                        <div class="print-q-card">
-                            <div class="print-q-header">
-                                <span>س${toArabicDigits(item.displayIndex)}: ${item.text.replace(/<[^>]*>/g, '')}</span>
-                                <span class="print-red-mark">${formatScoreDisplay(item.earnedPoints)}/${toArabicDigits(item.points)} ${item.isCorrect ? '✓' : '✗'}</span>
-                            </div>
-                            ${(item.svgKey && svgDiagrams[item.svgKey]) ? `<div class="print-svg-box">${svgDiagrams[item.svgKey]()}</div>` : ''}
-                            <div class="print-q-ans">
-                                <div><span class="text-slate-600">إجابته:</span> <strong class="print-red-mark">${item.studentAnswerLabel}</strong></div>
-                                <div><span class="text-slate-600">الصحيحة:</span> <strong class="text-slate-900">${item.correctAnswerLabel}</strong></div>
-                            </div>
-                        </div>`).join('')}
-                </div>
-                <div class="print-footer-bar">
-                    <span>الرجاء إرسال الورقة لبريد المعلم أو طباعتها وتسليمها في الفصل.</span>
-                    <span class="inline-flex items-center gap-2"><span>التوقيع:</span><svg viewBox="0 0 110 28" class="w-24 h-6 inline-block"><path d="M 8 20 C 22 6, 34 24, 48 12 C 60 2, 72 22, 86 13 C 94 8, 100 15, 104 12" fill="none" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round"/></svg></span>
-                </div>`;
+            document.getElementById('print-sheet').innerHTML = buildPrintSheetHtml(record);
         }
 
-        // ====== توليد وتحميل PDF أفقي في ورقة A4 واحدة + الإرسال للبريد ======
+        // ====== توليد PDF موثوق في ورقة A4 أفقية واحدة ======
         async function generateAndDownloadPdf(record) {
-            renderResultAndPrintSheet(record);
-            const printSheet = document.getElementById('print-sheet');
-            if (!printSheet || typeof html2pdf === 'undefined') return false;
-
-            const wrapper = document.createElement('div');
-            wrapper.style.position = 'fixed';
-            wrapper.style.top = '-9999px';
-            wrapper.style.right = '0';
-            wrapper.style.width = '290mm';
-            wrapper.style.background = '#ffffff';
-            wrapper.style.padding = '3mm';
-            wrapper.style.direction = 'rtl';
-            wrapper.style.fontFamily = "'IBM Plex Sans Arabic', 'Readex Pro', sans-serif";
-            wrapper.innerHTML = printSheet.innerHTML;
-
-            const styleTag = document.createElement('style');
-            styleTag.textContent = `
-                .print-header-bar { display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid #1e3a8a; padding-bottom: 4px; margin-bottom: 5px; }
-                .print-title { font-size: 11pt; font-weight: 800; color: #1e3a8a; }
-                .print-meta-row { display: flex; flex-wrap: wrap; gap: 12px; font-size: 8.5pt; margin-top: 2px; }
-                .print-score-stamp { border: 2px solid #dc2626; color: #dc2626; border-radius: 7px; padding: 3px 10px; text-align: center; font-weight: 800; line-height: 1.15; }
-                .print-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
-                .print-q-card { border: 1px solid #cbd5e1; border-radius: 5px; padding: 4px 6px; background: #ffffff; }
-                .print-q-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; font-size: 7.2pt; font-weight: 700; line-height: 1.25; }
-                .print-red-mark { color: #dc2626; font-weight: 800; white-space: nowrap; }
-                .print-svg-box { max-height: 38px; overflow: hidden; display: flex; justify-content: center; margin: 2px 0; }
-                .print-svg-box svg { max-height: 38px !important; width: auto !important; }
-                .print-q-ans { display: flex; justify-content: space-between; gap: 4px; font-size: 6.9pt; line-height: 1.2; border-top: 1px dashed #e2e8f0; margin-top: 2px; padding-top: 2px; }
-                .print-footer-bar { display: flex; align-items: center; justify-content: space-between; border-top: 1.5px solid #1e3a8a; margin-top: 5px; padding-top: 4px; font-size: 8.5pt; font-weight: 700; }
-            `;
-            wrapper.prepend(styleTag);
-            document.body.appendChild(wrapper);
-
             const safeClass = record.classroom.replace(/[\\/:*?"<>|]/g, '');
             const safeName = record.studentName.replace(/[\\/:*?"<>|]/g, '');
             const fileName = `[${safeClass}] ${safeName} - ${formatScoreDisplay(record.score)} من 20.pdf`;
 
-            const opt = {
-                margin: [3, 3, 3, 3],
-                filename: fileName,
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2, useCORS: true, logging: false },
-                jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
-            };
+            if (typeof html2pdf === 'undefined') {
+                return { ok: false, fileName, fallbackPrint: true };
+            }
+
+            // حاوية مرئية مؤقتاً خلف طبقة بيضاء لضمان التقاط html2canvas للخطوط والـ SVG
+            const overlay = document.createElement('div');
+            overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#ffffff;overflow:auto;padding:8px;display:flex;justify-content:center;align-items:flex-start;';
+            overlay.innerHTML = buildPrintSheetHtml(record);
+            document.body.appendChild(overlay);
+
+            const targetEl = overlay.firstElementChild;
 
             try {
-                await html2pdf().set(opt).from(wrapper).save();
-                document.body.removeChild(wrapper);
-                return fileName;
+                await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 120)));
+
+                const opt = {
+                    margin: [3, 3, 3, 3],
+                    filename: fileName,
+                    image: { type: 'jpeg', quality: 0.96 },
+                    html2canvas: {
+                        scale: 1.8,
+                        useCORS: true,
+                        logging: false,
+                        backgroundColor: '#ffffff',
+                        windowWidth: targetEl.scrollWidth
+                    },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' },
+                    pagebreak: { mode: ['avoid-all'] }
+                };
+
+                await html2pdf().set(opt).from(targetEl).save();
+                document.body.removeChild(overlay);
+                return { ok: true, fileName, fallbackPrint: false };
             } catch (err) {
-                document.body.removeChild(wrapper);
-                console.error(err);
-                return false;
+                if (overlay.parentNode) document.body.removeChild(overlay);
+                console.error('PDF generation failed:', err);
+                return { ok: false, fileName, fallbackPrint: true };
             }
+        }
+
+        function buildMailtoHref(record, fileName) {
+            const subject = `[${record.classroom}] اختبار رياضيات - ${record.studentName} - (${formatScoreDisplay(record.score)}/٢٠)`;
+            const body = [
+                'السلام عليكم ورحمة الله وبركاته،',
+                '',
+                'مرفق لكم ورقة اختبار الفترة الثانية عن بُعد (بصيغة PDF):',
+                `- الطالب: ${record.studentName}`,
+                `- الفصل: ${record.classroom}`,
+                `- الدرجة النهائية: ${formatScoreDisplay(record.score)} / ٢٠`,
+                `- التاريخ: ${record.completedAt}`,
+                '',
+                `(تنبيه للطالب: اضغط على إرفاق ملف 📎 واختر الملف المحمّل: ${fileName})`
+            ].join('\n');
+
+            return `mailto:${encodeURIComponent(TEACHER_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         }
 
         async function downloadResultPdfOnly() {
             if (!activeResultRecord) { showAlertModal('لا توجد ورقة اختبار جاهزة للتحميل حالياً.'); return; }
-            const fileName = await generateAndDownloadPdf(activeResultRecord);
-            if (fileName) {
-                showAlertModal(`تم حفظ ملف PDF بنجاح باسم:\n${fileName}`);
+            const btn = document.getElementById('download-pdf-btn');
+            const oldHtml = btn ? btn.innerHTML : '';
+            if (btn) { btn.disabled = true; btn.innerHTML = 'جاري التوليد...'; }
+
+            const res = await generateAndDownloadPdf(activeResultRecord);
+
+            if (btn) { btn.disabled = false; btn.innerHTML = oldHtml; }
+
+            if (res.ok) {
+                showAlertModal(`تم تحميل ملف PDF بنجاح باسم:\n${res.fileName}`);
             } else {
-                showAlertModal('تعذر إنشاء ملف PDF تلقائياً. يمكنك استخدام زر الطباعة واختيار "حفظ كـ PDF".');
+                triggerPrintSheet();
             }
         }
 
@@ -1334,32 +1324,30 @@
             if (!activeResultRecord) { showAlertModal('لا توجد ورقة اختبار جاهزة للإرسال حالياً.'); return; }
 
             const btn = document.getElementById('send-pdf-email-btn');
-            const oldText = btn ? btn.innerHTML : '';
+            const oldHtml = btn ? btn.innerHTML : '';
             if (btn) { btn.disabled = true; btn.innerHTML = 'جاري تجهيز ملف PDF...'; }
 
             const r = activeResultRecord;
-            const fileName = await generateAndDownloadPdf(r);
+            const res = await generateAndDownloadPdf(r);
 
-            if (btn) { btn.disabled = false; btn.innerHTML = oldText; }
+            if (btn) { btn.disabled = false; btn.innerHTML = oldHtml; }
 
-            const subject = `[${r.classroom}] اختبار رياضيات - ${r.studentName} - (${formatScoreDisplay(r.score)}/٢٠)`;
-            const body = [
-                'السلام عليكم ورحمة الله وبركاته،',
-                '',
-                'مرفق لكم ورقة اختبار الفترة الثانية عن بُعد (بصيغة PDF):',
-                `- الطالب: ${r.studentName}`,
-                `- الفصل: ${r.classroom}`,
-                `- الدرجة النهائية: ${formatScoreDisplay(r.score)} / ٢٠`,
-                `- التاريخ: ${r.completedAt}`,
-                '',
-                `(تنبيه للطالب: اضغط على أيقونة إرفاق الملف 📎 واختر الملف المحمّل: ${fileName || 'ورقة الاختبار.pdf'})`
-            ].join('\n');
+            const mailtoHref = buildMailtoHref(r, res.fileName);
+            const linkEl = document.getElementById('mailto-direct-link');
+            linkEl.href = mailtoHref;
 
-            window.location.href = `mailto:${encodeURIComponent(TEACHER_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-            showAlertModal('تم تحميل ملف PDF في جهازك!\nفي تطبيق البريد الذي سيُفتح، اضغط على أيقونة إرفاق الملف (📎) واختر الملف المحمّل ثم أرسل الرسالة.');
+            document.getElementById('email-ready-msg').textContent = res.ok
+                ? `تم تحميل ملف PDF باسم:\n${res.fileName}\n\nاضغط على «فتح البريد الإلكتروني الآن» ثم أرفق الملف المحمّل وأرسله إلى ${TEACHER_EMAIL}.`
+                : `تعذر التحميل التلقائي للملف في هذا المتصفح، تم فتح نافذة الطباعة لحفظه كـ PDF. بعد الحفظ اضغط على «فتح البريد الإلكتروني الآن» لإرساله إلى ${TEACHER_EMAIL}.`;
+
+            document.getElementById('email-ready-modal').classList.remove('hidden');
+
+            if (!res.ok) {
+                triggerPrintSheet();
+            }
         }
 
-        // ====== لوحة المعلم حسب الفصول ======
+        // ====== لوحة المعلم ======
         function openTeacherModal() {
             document.getElementById('teacher-pass-input').value = '';
             document.getElementById('teacher-auth-error').classList.add('hidden');
@@ -1449,4 +1437,4 @@
         });
     </script>
 </body>
-</html> 
+</html>
